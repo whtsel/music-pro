@@ -2132,7 +2132,6 @@ fun LevyraApp(
             viewModel.refreshLocalLibraryAccess()
         } else {
             if (state.lastFmAuthorizationPending) viewModel.completeLastFmAuthorization()
-            viewModel.playlistSync.onForeground()
         }
     }
     val activity = toastContext as? Activity
@@ -3862,7 +3861,7 @@ fun LevyraApp(
             }
 
             CardTransformHost(visible = state.openPlaylist != null, identity = state.openPlaylist?.id, enter = detailEnter, exit = pageExit) {
-                LevyraPlaylistDetailScreen(viewModel = viewModel, state = state, onOpenYoutubeMusic = { showYoutubeMusic = true })
+                LevyraPlaylistDetailScreen(viewModel = viewModel, state = state)
             }
 
             val lastPlaylistHitPreview = rememberLastNonNull(state.playlistHitPreview)

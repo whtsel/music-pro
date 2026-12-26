@@ -49,6 +49,7 @@ internal class PlaylistSyncController(
     context: Context,
     playlistStore: PlaylistStore,
     private val language: () -> String,
+    private val syncEnabled: Boolean = true,
     private val onLocalChanged: (String) -> Unit
 ) {
     private val repository = YoutubeMusicPlaylistSyncRepository(context.applicationContext, playlistStore)
@@ -63,15 +64,18 @@ internal class PlaylistSyncController(
     val syncing: StateFlow<Set<String>> = repository.syncing
 
     init {
-        scope.launch {
-            while (true) {
-                delay(REMOTE_REFRESH_MS)
-                scheduleAuto(delayMs = 0L)
+        if (syncEnabled) {
+            scope.launch {
+                while (true) {
+                    delay(REMOTE_REFRESH_MS)
+                    scheduleAuto(delayMs = 0L)
+                }
             }
         }
     }
 
     fun open(playlist: Playlist) {
+        if (!syncEnabled) return
         sheetJob?.cancel()
         val plan = planRemotePlaylistExport(playlist.items().flatMap { it.playableTracks() })
         _sheet.value = PlaylistSyncSheetState(
@@ -89,21 +93,34 @@ internal class PlaylistSyncController(
         _sheet.value = PlaylistSyncSheetState()
     }
 
-    fun retryRemote() = loadAccount(loadRemote = true)
+    fun retryRemote() {
+        if (!syncEnabled) return
+        loadAccount(loadRemote = true)
+    }
 
-    fun createAndLink(autoSync: Boolean) = launchSync { id -> repository.link(id, PlaylistSyncTarget.CreateNew, autoSync, language()) }
+    fun createAndLink(autoSync: Boolean) {
+        if (!syncEnabled) return
+        launchSync { id -> repository.link(id, PlaylistSyncTarget.CreateNew, autoSync, language()) }
+    }
 
-    fun linkExisting(entry: YoutubeMusicLibraryEntry, autoSync: Boolean) =
+    fun linkExisting(entry: YoutubeMusicLibraryEntry, autoSync: Boolean) {
+        if (!syncEnabled) return
         launchSync { id -> repository.link(id, PlaylistSyncTarget.Existing(entry.browseId, entry.title), autoSync, language()) }
+    }
 
-    fun syncNow() = launchSync { id -> repository.sync(id, language()) }
+    fun syncNow() {
+        if (!syncEnabled) return
+        launchSync { id -> repository.sync(id, language()) }
+    }
 
     fun setAutoSync(enabled: Boolean) {
+        if (!syncEnabled) return
         val id = _sheet.value.playlistId.takeIf(String::isNotBlank) ?: return
         scope.launch { repository.setAutoSync(id, enabled) }
     }
 
     fun unlink() {
+        if (!syncEnabled) return
         val id = _sheet.value.playlistId.takeIf(String::isNotBlank) ?: return
         scope.launch {
             repository.unlink(id)
@@ -113,6 +130,7 @@ internal class PlaylistSyncController(
     }
 
     fun linkRemote(entry: YoutubeMusicLibraryEntry, onDone: (String?, PlaylistSyncOutcome) -> Unit) {
+        if (!syncEnabled) return
         scope.launch {
             val (playlistId, outcome) = repository.linkRemote(entry, language())
             playlistId?.let(onLocalChanged)
@@ -120,9 +138,12 @@ internal class PlaylistSyncController(
         }
     }
 
-    fun onPlaylistsChanged() = scheduleAuto(delayMs = LOCAL_CHANGE_DEBOUNCE_MS)
+    fun onPlaylistsChanged() {
+        if (syncEnabled) scheduleAuto(delayMs = LOCAL_CHANGE_DEBOUNCE_MS)
+    }
 
     fun onForeground(now: Long = System.currentTimeMillis()) {
+        if (!syncEnabled) return
         if (now - lastForegroundSync < FOREGROUND_COOLDOWN_MS) return
         lastForegroundSync = now
         scheduleAuto(delayMs = 0L)
@@ -131,6 +152,7 @@ internal class PlaylistSyncController(
     suspend fun <T> withPlaylistLock(playlistId: String, block: suspend () -> T): T = repository.withPlaylistLock(playlistId, block)
 
     private fun scheduleAuto(delayMs: Long) {
+        if (!syncEnabled) return
         if (autoJob?.isActive == true) {
             autoPending = true
             return
@@ -153,6 +175,7 @@ internal class PlaylistSyncController(
     }
 
     private fun launchSync(block: suspend (String) -> PlaylistSyncOutcome) {
+        if (!syncEnabled) return
         val id = _sheet.value.playlistId.takeIf(String::isNotBlank) ?: return
         if (_sheet.value.busy) return
         _sheet.update { it.copy(busy = true, error = null, summary = null) }
@@ -170,6 +193,7 @@ internal class PlaylistSyncController(
     }
 
     private fun loadAccount(loadRemote: Boolean) {
+        if (!syncEnabled) return
         val id = _sheet.value.playlistId
         sheetJob?.cancel()
         sheetJob = scope.launch {

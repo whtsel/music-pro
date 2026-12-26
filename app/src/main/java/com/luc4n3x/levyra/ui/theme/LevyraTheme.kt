@@ -83,20 +83,20 @@ object LevyraThemes {
 
     val levyraAura = cosmic.copy(
         id = LEVYRA_AURA,
-        label = "Levyra Aura",
+        label = "DRIVE Gold",
         emoji = "✦",
-        black = Color(0xFF0F1418),
-        ink = Color(0xFF0F1418),
-        panel = Color(0xFF242424),
-        panelSoft = Color(0xFF2E2E2E),
-        cyan = Color(0xFF0A84FF),
-        blue = Color(0xFF0066FF),
-        violet = Color(0xFF5E5CE6),
-        pink = Color(0xFF0A84FF),
-        orange = Color(0xFF30D158),
-        text = Color(0xFFF5F5F7),
-        muted = Color(0xFF8E8E93),
-        outline = Color(0x330A84FF)
+        black = Color(0xFF0B0D12),
+        ink = Color(0xFF11141B),
+        panel = Color(0xFF1B1D24),
+        panelSoft = Color(0xFF282A32),
+        cyan = Color(0xFFFFD166),
+        blue = Color(0xFFFFB020),
+        violet = Color(0xFFFFE08A),
+        pink = Color(0xFFFF8C42),
+        orange = Color(0xFFFFC857),
+        text = Color(0xFFF7F3E8),
+        muted = Color(0xFFAAA397),
+        outline = Color(0x33FFD166)
     )
 
     val amoled = cosmic.copy(

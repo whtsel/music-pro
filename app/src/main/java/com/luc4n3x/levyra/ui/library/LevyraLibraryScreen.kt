@@ -1989,14 +1989,10 @@ private fun LevyraLibraryBrowseScreen(
 @Composable
 internal fun LevyraPlaylistDetailScreen(
     viewModel: LevyraViewModel,
-    state: LevyraUiState,
-    onOpenYoutubeMusic: () -> Unit = {}
+    state: LevyraUiState
 ) {
     val playlist = state.openPlaylist ?: return
     val strings = LocalLevyraStrings.current
-    val syncLinks by viewModel.playlistSync.links.collectAsStateWithLifecycle()
-    val syncingIds by viewModel.playlistSync.syncing.collectAsStateWithLifecycle()
-    val syncLink = syncLinks[playlist.id]
     val playlistProCopy = strings.playlistProCopy()
     var query by rememberSaveable(playlist.id) { mutableStateOf("") }
     var searchActive by rememberSaveable(playlist.id) { mutableStateOf(false) }
@@ -2236,17 +2232,6 @@ internal fun LevyraPlaylistDetailScreen(
                             }
                         )
                     }
-                    if (syncLink != null) {
-                        item(key = "playlist-detail-sync") {
-                            PlaylistSyncStatusChip(
-                                link = syncLink,
-                                syncing = playlist.id in syncingIds,
-                                contentColor = colors.content,
-                                onClick = { viewModel.playlistSync.open(playlist) },
-                                modifier = Modifier.padding(start = gutter, end = gutter, bottom = 8.dp)
-                            )
-                        }
-                    }
                     if (playlist.tags.isNotEmpty()) {
                         item(key = "playlist-detail-organization") {
                             PlaylistTagsLine(
@@ -2465,8 +2450,7 @@ internal fun LevyraPlaylistDetailScreen(
                         selectionMode = true
                         selectedKeys = selectAllPlaylistItemKeys(orderedItems)
                     },
-                    onExport = { viewModel.playlistExport.open(playlist) },
-                    onSyncYoutubeMusic = { viewModel.playlistSync.open(playlist) }
+                    onExport = { viewModel.playlistExport.open(playlist) }
                 )
             }
         )
@@ -2537,20 +2521,6 @@ internal fun LevyraPlaylistDetailScreen(
     if (exportState.visible && exportState.playlistId == playlist.id) {
         PlaylistExportSheet(viewModel.playlistExport, exportState)
     }
-    val syncSheet by viewModel.playlistSync.sheet.collectAsStateWithLifecycle()
-    if (syncSheet.visible && syncSheet.playlistId == playlist.id) {
-        PlaylistSyncSheet(
-            controller = viewModel.playlistSync,
-            state = syncSheet,
-            link = syncLink,
-            syncing = playlist.id in syncingIds,
-            onSignIn = {
-                viewModel.playlistSync.dismiss()
-                onOpenYoutubeMusic()
-            }
-        )
-    }
-
     changeMatchTrack?.let { target ->
         DisposableEffect(Unit) {
             onDispose { viewModel.cancelPlaylistReplacementSearch() }

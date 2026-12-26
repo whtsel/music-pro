@@ -74,7 +74,6 @@ internal fun DefaultBottomTabs(
     val entries = rememberLevyraBarEntries(NavDestinations.defaultOrder)
     val haptics = LocalLevyraHaptics.current
     val scheme = MaterialTheme.colorScheme
-    val tone = com.luc4n3x.levyra.ui.components.levyraUtilityColors(com.luc4n3x.levyra.ui.components.LevyraUtilitySeed)
     val pillHeight = barHeight - com.luc4n3x.levyra.ui.components.DefaultDockPillBottom
     val pillCompactHeight = compactHeight - com.luc4n3x.levyra.ui.components.DefaultDockPillBottom
     val selectedIndex = entries.indexOfFirst { it.tab == selected }
@@ -99,9 +98,9 @@ internal fun DefaultBottomTabs(
                     DefaultTabItem(
                         entry = entry,
                         isSelected = isSelected,
-                        indicatorColor = scheme.surfaceContainerHighest,
-                        activeIconColor = tone.accent,
-                        activeLabelColor = tone.accent,
+                        indicatorColor = scheme.primaryContainer,
+                        activeIconColor = scheme.primary,
+                        activeLabelColor = scheme.primary,
                         inactiveColor = scheme.onSurfaceVariant,
                         compaction = compaction,
                         onClick = {

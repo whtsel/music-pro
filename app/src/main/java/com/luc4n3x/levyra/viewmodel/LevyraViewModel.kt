@@ -473,7 +473,7 @@ class LevyraViewModel(application: Application) : AndroidViewModel(application) 
         PlaylistExportController(viewModelScope, getApplication<Application>().applicationContext, listenBrainzLibrary)
     }
     internal val playlistSync: PlaylistSyncController by lazy {
-        PlaylistSyncController(viewModelScope, getApplication<Application>().applicationContext, playlistStore, { _state.value.languageCode }) { playlistId ->
+        PlaylistSyncController(viewModelScope, getApplication<Application>().applicationContext, playlistStore, { _state.value.languageCode }, syncEnabled = false) { playlistId ->
             loadPlaylists()
             viewModelScope.launch { refreshOpenPlaylist(playlistId) }
         }
