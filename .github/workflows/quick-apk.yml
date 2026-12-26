@@ -135,14 +135,14 @@ jobs:
           VERSION_CODE="$(grep -E '^levyraVersionCode=' gradle.properties | head -n 1 | cut -d '=' -f 2- | tr -d '\r' | xargs)"
           APK="$(find "${OUTPUT_DIR}" -name '*.apk' -print -quit)"
           test -f "${APK}"
-          cp "${APK}" "artifacts/LEVYRA-${VERSION}-${BUILD_TYPE}-quick.apk"
-          sha256sum "artifacts/LEVYRA-${VERSION}-${BUILD_TYPE}-quick.apk" > "artifacts/LEVYRA-${VERSION}-${BUILD_TYPE}-quick.apk.sha256"
+          cp "${APK}" "artifacts/MUSIC-DRIVE-${VERSION}-${BUILD_TYPE}-quick.apk"
+          sha256sum "artifacts/MUSIC-DRIVE-${VERSION}-${BUILD_TYPE}-quick.apk" > "artifacts/MUSIC-DRIVE-${VERSION}-${BUILD_TYPE}-quick.apk.sha256"
           "${ANDROID_HOME}/build-tools/36.0.0/aapt" dump badging "${APK}" > artifacts/apk-badging.txt
           if [ "${BUILD_TYPE}" = "release" ]; then
             "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify --print-certs "${APK}" > artifacts/apk-signing-certs.txt
           fi
           {
-            echo "LEVYRA quick APK"
+            echo "MUSIC DRIVE quick APK"
             echo "version=${VERSION}"
             echo "versionCode=${VERSION_CODE}"
             echo "buildType=${BUILD_TYPE}"
@@ -154,6 +154,6 @@ jobs:
       - name: Upload quick APK
         uses: actions/upload-artifact@v7
         with:
-          name: levyra-${{ env.BUILD_TYPE }}-quick-apk-${{ github.run_number }}
+          name: music-drive-${{ env.BUILD_TYPE }}-quick-apk-${{ github.run_number }}
           path: artifacts
           if-no-files-found: error
