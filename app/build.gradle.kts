@@ -180,15 +180,15 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.luc4n3x.levyra"
+        applicationId = "com.musicdrive"
         minSdk = 26
         targetSdk = 37
         versionCode = levyraVersionCode
         versionName = levyraVersionName
         vectorDrawables.useSupportLibrary = true
         manifestPlaceholders["upstreamUpdatesEnabled"] = (!isFdroidBuild).toString()
-        buildConfigField("String", "UPDATE_REPOSITORY", "\"LUC4N3X/Levyra-deepsound\"")
-        buildConfigField("String", "UPDATE_LATEST_URL", "\"https://api.github.com/repos/LUC4N3X/Levyra-deepsound/releases/latest\"")
+        buildConfigField("String", "UPDATE_REPOSITORY", "\"whtsel/music-pro\"")
+        buildConfigField("String", "UPDATE_LATEST_URL", "\"https://api.github.com/repos/whtsel/music-pro/releases/latest\"")
         buildConfigField("boolean", "UPSTREAM_UPDATES_ENABLED", (!isFdroidBuild).toString())
         buildConfigField("boolean", "REMOTE_ANNOUNCEMENTS_ENABLED", (!isFdroidBuild).toString())
         buildConfigField("String", "YOUTUBE_INNERTUBE_API_KEY", buildConfigString(youtubeInnertubeApiKey))

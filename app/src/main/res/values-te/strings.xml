@@ -28,14 +28,14 @@
     <string name="car_root_subtitle">Android Auto కోసం సంగీతం ఆప్టిమైజ్ చేయబడింది</string>
     <string name="car_home_subtitle">త్వరిత మిశ్రమాలు, ఆఫ్‌లైన్ మరియు చార్ట్‌లు</string>
     <string name="car_queue_title">క్యూ</string>
-    <string name="car_queue_subtitle">Levyraతో నిరంతర క్యూ భాగస్వామ్యం చేయబడింది</string>
+    <string name="car_queue_subtitle">Music driveతో నిరంతర క్యూ భాగస్వామ్యం చేయబడింది</string>
     <string name="car_recommended_title">సిఫార్సు చేయబడింది</string>
     <string name="car_recommended_subtitle">సంగీత ప్రొఫైల్, ఇష్టమైనవి మరియు ఇటీవలి విన్నవి</string>
     <string name="car_albums_title">ఆల్బమ్‌లు</string>
     <string name="car_albums_subtitle">స్థానిక ఆల్బమ్‌లు మరియు సూచించబడ్డాయి</string>
     <string name="car_artists_title">కళాకారులు</string>
     <string name="car_artists_subtitle">చాలా మంది కళాకారులను విన్నారు మరియు అనుసరించారు</string>
-    <string name="car_flow_subtitle">వ్యక్తిగత Levyra రేడియో</string>
+    <string name="car_flow_subtitle">వ్యక్తిగత Music drive రేడియో</string>
     <string name="car_favorites_subtitle">సేవ్ చేసిన ట్రాక్‌లు</string>
     <string name="car_downloads_subtitle">సంగీతం ఆఫ్‌లైన్‌లో అందుబాటులో ఉంది</string>
     <string name="car_playlists_subtitle">యాప్‌లో సేకరణలు సృష్టించబడ్డాయి</string>

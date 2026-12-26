@@ -109,7 +109,7 @@ internal class DiscoveryFeedController(
     private val discoveryScout by lazy {
         com.luc4n3x.levyra.feature.discovery.MusicBrainzScout(
             com.luc4n3x.levyra.data.network.LevyraHttpClientFactory.externalIntegrations(),
-            "Levyra/${com.luc4n3x.levyra.BuildConfig.VERSION_NAME} ( https://github.com/LUC4N3X/Levyra-deepsound )"
+            "Music drive/${com.luc4n3x.levyra.BuildConfig.VERSION_NAME} ( https://github.com/whtsel/music-pro )"
         )
     }
     private val discoverySceneMutex = kotlinx.coroutines.sync.Mutex()

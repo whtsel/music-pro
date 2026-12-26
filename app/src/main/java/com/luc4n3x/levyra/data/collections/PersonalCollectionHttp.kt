@@ -94,7 +94,7 @@ internal class CollectionAccessInterceptor(
     }
 
     companion object {
-        val USER_AGENT = "Levyra/${BuildConfig.VERSION_NAME} (Android)"
+        val USER_AGENT = "Music drive/${BuildConfig.VERSION_NAME} (Android)"
     }
 }
 

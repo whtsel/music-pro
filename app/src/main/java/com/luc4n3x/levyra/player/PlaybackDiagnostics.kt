@@ -205,7 +205,7 @@ internal data class PlaybackDiagnosticSnapshot(
     }
 
     fun safeReport(): String = buildString {
-        appendLine("LEVYRA PLAYBACK DIAGNOSTICS")
+        appendLine("MUSIC DRIVE PLAYBACK DIAGNOSTICS")
         appendLine("status=${status.name}")
         appendSection("playback", playbackRows())
         appendSection("formats", formatRows())

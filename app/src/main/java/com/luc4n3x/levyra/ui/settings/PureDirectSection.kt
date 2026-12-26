@@ -59,10 +59,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 private const val GitHubReportUrl =
-    "https://github.com/LUC4N3X/Levyra-deepsound/issues/new?template=puredirect_usb_dac.yml"
+    "https://github.com/whtsel/music-pro/issues/new?template=puredirect_usb_dac.yml"
 
 private const val GitHubNativeReportUrl =
-    "https://github.com/LUC4N3X/Levyra-deepsound/issues/new?template=puredirect_native_dac.yml"
+    "https://github.com/whtsel/music-pro/issues/new?template=puredirect_native_dac.yml"
 
 @Composable
 internal fun PureDirectSection() {

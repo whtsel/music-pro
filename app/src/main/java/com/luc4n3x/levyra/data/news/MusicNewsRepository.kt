@@ -321,7 +321,7 @@ class MusicNewsRepository private constructor(context: Context) {
 
     companion object {
         private const val CACHE_DIRECTORY = "music-news"
-        private const val USER_AGENT = "Levyra"
+        private const val USER_AGENT = "Music drive"
         private const val TTL_MS = 30L * 60L * 1000L
         private const val MAX_STALE_MS = 3L * 24L * 60L * 60L * 1000L
         private const val MAX_FEED_BYTES = 2L * 1024L * 1024L

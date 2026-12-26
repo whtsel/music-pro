@@ -3445,7 +3445,7 @@ fun LevyraApp(
                         val diagnostics = viewModel.refreshPlaybackDiagnostics()
                         val intent = Intent(Intent.ACTION_SEND).apply {
                             type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, "LEVYRA playback diagnostics")
+                            putExtra(Intent.EXTRA_SUBJECT, "MUSIC DRIVE playback diagnostics")
                             putExtra(Intent.EXTRA_TEXT, diagnostics)
                         }
                         toastContext.startActivity(Intent.createChooser(intent, currentStrings.shareDiagnostics))
@@ -3473,7 +3473,7 @@ fun LevyraApp(
             }
 
             val updatePromptVisible = state.showUpdatePrompt && state.updateInfo?.isNewer == true
-            if (state.youtubeMusicIntroPending && !state.showOnboarding && !updatePromptVisible && !youtubeMusicState.restoring) {
+            if (false && state.youtubeMusicIntroPending && !state.showOnboarding && !updatePromptVisible && !youtubeMusicState.restoring) {
                 if (youtubeMusicState.active != null) {
                     LaunchedEffect(Unit) { viewModel.dismissYoutubeMusicIntro() }
                 } else {
@@ -20477,7 +20477,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(18.dp))
         Text(
-            "LEVYRA $footerVersion",
+            "MUSIC DRIVE $footerVersion",
             color = LevyraMuted.copy(alpha = 0.86f),
             fontSize = 11.sp,
             fontWeight = FontWeight.Black,
@@ -20495,8 +20495,8 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
                 fontWeight = FontWeight.Medium
             )
             AsyncImage(
-                model = "https://github.com/LUC4N3X.png",
-                contentDescription = "LUC4N3X",
+                model = "https://github.com/whtsel.png",
+                contentDescription = "whtsel",
                 modifier = Modifier
                     .size(24.dp)
                     .clip(CircleShape)
@@ -20504,7 +20504,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
-                "LUC4N3X",
+                "whtsel",
                 color = LevyraText,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Black,
@@ -20528,7 +20528,7 @@ private fun SettingsHubFooter(onExitApplication: () -> Unit) {
                         context.startActivity(
                             Intent(
                                 Intent.ACTION_VIEW,
-                                Uri.parse("https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/legal/LEGAL.md")
+                                Uri.parse("https://github.com/whtsel/music-pro/blob/main/docs/legal/LEGAL.md")
                             )
                         )
                     }
@@ -21425,7 +21425,7 @@ private fun SettingsUpdateCard(
                         modifier = Modifier.padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text(info.releaseTitle.ifBlank { "LEVYRA ${info.latestVersionName}" }, color = LevyraText, fontSize = 14.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(info.releaseTitle.ifBlank { "MUSIC DRIVE ${info.latestVersionName}" }, color = LevyraText, fontSize = 14.sp, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             text = if (info.directApk) LocalLevyraStrings.current.signedApkReady else LocalLevyraStrings.current.releasePageReady,
                             color = LevyraMuted,
@@ -21552,7 +21552,7 @@ internal fun LevyraLogoMark(
 @Composable
 internal fun LevyraWordmark(fontSize: TextUnit = 30.sp) {
     Text(
-        text = "LEVYRA",
+        text = "MUSIC DRIVE",
         color = LevyraText,
         fontSize = fontSize,
         fontWeight = FontWeight.Black,

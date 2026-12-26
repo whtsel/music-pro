@@ -89,7 +89,7 @@ internal object StoryShareCard {
     private const val ARTWORK_TIMEOUT_MS = 6_000L
     private const val SHARE_DIRECTORY = "share/story"
     private const val MAX_CACHE_FILES = 4
-    private const val BRAND = "LEVYRA"
+    private const val BRAND = "MUSIC DRIVE"
     private const val FALLBACK_START = 0xFF26B2D6.toInt()
     private const val FALLBACK_END = 0xFF6F4CFF.toInt()
     private const val MIDNIGHT = 0xFF0B0C11.toInt()

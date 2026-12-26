@@ -575,7 +575,7 @@ class LevyraStrings private constructor(
     val audioSectionSpatial: String get() = value("audioSectionSpatial")
     val audioSectionDynamics: String get() = value("audioSectionDynamics")
     val audioSectionEnhancement: String get() = enhancementSectionTitle(code)
-    val enhancedAudioTitle: String get() = "Levyra Enhanced Audio"
+    val enhancedAudioTitle: String get() = "Music drive Enhanced Audio"
     val enhancedAudioSubtitle: String get() = enhancedAudioSubtitle(code)
     val audioEfficiencyTitle: String get() = pack["core_audio_efficiency_title"]
     val audioEfficiencySubtitle: String get() = pack["core_audio_efficiency_subtitle"]
@@ -1458,7 +1458,7 @@ class LevyraStrings private constructor(
 
     fun formatCancelDownload(title: String): String = "$cancelDownload ${directionalValue(title)}"
 
-    fun formatLatestVersionReady(version: String): String = "${directionalValue("LEVYRA $version")} $latestVersionReady"
+    fun formatLatestVersionReady(version: String): String = "${directionalValue("MUSIC DRIVE $version")} $latestVersionReady"
 
     fun formatInstalledVersion(version: String): String = "$installedVersion: ${directionalValue(version)}"
 

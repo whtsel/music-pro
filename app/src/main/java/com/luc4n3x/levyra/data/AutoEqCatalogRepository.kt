@@ -91,7 +91,7 @@ internal class AutoEqCatalogRepository(context: Context) : AutoEqCatalogSource {
         val request = Request.Builder()
             .url(INDEX_URL)
             .header("Accept", "text/markdown, text/plain")
-            .header("User-Agent", "LEVYRA/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "MUSIC DRIVE/${BuildConfig.VERSION_NAME}")
             .apply { etag?.let { header("If-None-Match", it) } }
             .build()
         return try {
@@ -127,7 +127,7 @@ internal class AutoEqCatalogRepository(context: Context) : AutoEqCatalogSource {
         val request = Request.Builder()
             .url("$REPOSITORY_ROOT/$path")
             .header("Accept", "text/plain")
-            .header("User-Agent", "LEVYRA/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "MUSIC DRIVE/${BuildConfig.VERSION_NAME}")
             .build()
         return try {
             client.newCall(request).execute().use { response ->

@@ -206,7 +206,7 @@ private class OkHttpSponsorBlockHttpFetcher(private val timeoutMs: Long = 0L) : 
     override fun fetch(url: String): SponsorBlockHttpResponse {
         val request = Request.Builder().url(url)
             .header("Accept", "application/json")
-            .header("User-Agent", "LEVYRA Music Player (Android)")
+            .header("User-Agent", "MUSIC DRIVE Music Player (Android)")
             .build()
         val call = LevyraHttpClientFactory.externalIntegrations().newCall(request)
         if (timeoutMs > 0L) call.timeout().timeout(timeoutMs, TimeUnit.MILLISECONDS)

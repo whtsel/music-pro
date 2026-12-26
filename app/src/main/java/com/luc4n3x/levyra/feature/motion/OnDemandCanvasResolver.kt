@@ -257,7 +257,7 @@ class OnDemandCanvasResolver(
     }
 
     companion object {
-        const val USER_AGENT = "Levyra/1.0 (Android; MotionArtwork)"
+        const val USER_AGENT = "Music drive/1.0 (Android; MotionArtwork)"
         private const val MAX_RESPONSE_BYTES = 64 * 1024
         private const val MAX_NEGATIVE_CACHE_ENTRIES = 128
         private const val NEGATIVE_CACHE_TTL_MS = 10L * 60L * 1000L

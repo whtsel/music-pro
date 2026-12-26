@@ -28,14 +28,14 @@
     <string name="car_root_subtitle">Música otimizada para Android Auto</string>
     <string name="car_home_subtitle">Mixagens rápidas, offline e gráficos</string>
     <string name="car_queue_title">Fila</string>
-    <string name="car_queue_subtitle">Fila persistente compartilhada com Levyra</string>
+    <string name="car_queue_subtitle">Fila persistente compartilhada com Music drive</string>
     <string name="car_recommended_title">Recomendado</string>
     <string name="car_recommended_subtitle">Perfil musical, favoritos e músicas recentes</string>
     <string name="car_albums_title">Álbuns</string>
     <string name="car_albums_subtitle">Álbuns locais e sugestões</string>
     <string name="car_artists_title">Artistas</string>
     <string name="car_artists_subtitle">Artistas mais ouvidos e seguidos</string>
-    <string name="car_flow_subtitle">Rádio pessoal Levyra</string>
+    <string name="car_flow_subtitle">Rádio pessoal Music drive</string>
     <string name="car_favorites_subtitle">Músicas salvas</string>
     <string name="car_downloads_subtitle">Música disponível off-line</string>
     <string name="car_playlists_subtitle">Coleções criadas no aplicativo</string>

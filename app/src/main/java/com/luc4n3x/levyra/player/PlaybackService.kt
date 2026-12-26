@@ -1241,7 +1241,7 @@ class PlaybackService : MediaLibraryService() {
                     "Accept" to "*/*",
                     "Accept-Encoding" to "identity",
                     "Icy-MetaData" to "1",
-                    "User-Agent" to "Levyra/${BuildConfig.VERSION_NAME} (Android; Live Radio)"
+                    "User-Agent" to "Music drive/${BuildConfig.VERSION_NAME} (Android; Live Radio)"
                 )
             )
         val cache = LevyraMediaCache.get(this)

@@ -31,7 +31,7 @@ internal data class PlayerDeckShortLabels(
     val pulse: String,
     val stack: String = "Stack",
     val folio: String = "Material",
-    val flow: String = "Levyra Flow",
+    val flow: String = "Music drive Flow",
     val ember: String = "Ember"
 )
 

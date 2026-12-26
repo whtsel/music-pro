@@ -345,7 +345,7 @@ class OfflineExportWorker(
         liveUpdate: DownloadLiveUpdateContent?
     ): Notification {
         val title = track.title.ifBlank { strings.offlineDownloadsPlain }
-        val artist = track.artist.ifBlank { "LEVYRA" }
+        val artist = track.artist.ifBlank { "MUSIC DRIVE" }
         val percent = progress.coerceIn(0, 100)
         return NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_widget_download)
@@ -385,7 +385,7 @@ class OfflineExportWorker(
         val intent = Intent(applicationContext, OfflineDownloadCancelReceiver::class.java).apply {
             action = OfflineDownloadCancelReceiver.ACTION_CANCEL_DOWNLOAD
             data = android.net.Uri.Builder()
-                .scheme("levyra")
+                .scheme("musicdrive")
                 .authority("download-cancel")
                 .appendPath(taskKey)
                 .build()

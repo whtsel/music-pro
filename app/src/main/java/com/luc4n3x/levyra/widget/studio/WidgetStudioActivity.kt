@@ -1020,13 +1020,13 @@ private fun toggled(family: StudioWidgetFamily, current: Set<StudioControl>, con
 }
 
 private fun familyName(family: StudioWidgetFamily): String = when (family) {
-    StudioWidgetFamily.Mini -> "Levyra Mini"
-    StudioWidgetFamily.Slim -> "Levyra Slim"
-    StudioWidgetFamily.Expressive -> "Levyra Expressive"
-    StudioWidgetFamily.Hero -> "Levyra Artwork Hero"
-    StudioWidgetFamily.Immersive -> "Levyra Immersive"
-    StudioWidgetFamily.Vinyl -> "Levyra Vinyl"
-    StudioWidgetFamily.QuickActions -> "Levyra Quick Actions"
+    StudioWidgetFamily.Mini -> "Music drive Mini"
+    StudioWidgetFamily.Slim -> "Music drive Slim"
+    StudioWidgetFamily.Expressive -> "Music drive Expressive"
+    StudioWidgetFamily.Hero -> "Music drive Artwork Hero"
+    StudioWidgetFamily.Immersive -> "Music drive Immersive"
+    StudioWidgetFamily.Vinyl -> "Music drive Vinyl"
+    StudioWidgetFamily.QuickActions -> "Music drive Quick Actions"
 }
 
 private fun familyDescription(copy: WidgetStudioCopy, family: StudioWidgetFamily): String = copy[

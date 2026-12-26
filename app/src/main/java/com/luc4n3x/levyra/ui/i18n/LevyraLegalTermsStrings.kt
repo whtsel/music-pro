@@ -2,7 +2,7 @@ package com.luc4n3x.levyra.ui.i18n
 
 internal const val LEGAL_TERMS_VERSION = 1
 
-internal const val LEGAL_NOTICE_URL = "https://github.com/LUC4N3X/Levyra-deepsound/blob/main/docs/legal/LEGAL.md"
+internal const val LEGAL_NOTICE_URL = "https://github.com/whtsel/music-pro/blob/main/docs/legal/LEGAL.md"
 
 internal fun legalTermsRequired(acceptedVersion: Int): Boolean = acceptedVersion < LEGAL_TERMS_VERSION
 

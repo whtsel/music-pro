@@ -77,7 +77,7 @@ object LevyraLaunchActions {
             intent.removeExtra(EXTRA_ARTIST)
         }
         val jamLink = intent.takeIf { it.action == Intent.ACTION_VIEW }?.data
-            ?.takeIf { it.scheme.equals("levyra", ignoreCase = true) && it.host.equals("jam", ignoreCase = true) }
+            ?.takeIf { it.scheme.equals("musicdrive", ignoreCase = true) && it.host.equals("jam", ignoreCase = true) }
             ?.toString()
         if (jamLink != null && JamSessionCode.parse(jamLink) != null) {
             pendingJamCode.value = jamLink

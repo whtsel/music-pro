@@ -96,7 +96,7 @@ internal object DonationGoalSource {
                 .callTimeout(5, TimeUnit.SECONDS)
                 .build(),
             url = if (BuildConfig.DONATION_GOAL_ENABLED) DONATION_GOAL_URL else "",
-            userAgent = "LEVYRA/${BuildConfig.VERSION_NAME}",
+            userAgent = "MUSIC DRIVE/${BuildConfig.VERSION_NAME}",
             scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         ).also { instance = it }
     }

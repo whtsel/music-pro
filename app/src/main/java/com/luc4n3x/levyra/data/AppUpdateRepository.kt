@@ -80,7 +80,7 @@ class AppUpdateRepository(context: Context) {
         val request = Request.Builder()
             .url(endpoint)
             .header("Accept", "application/vnd.github+json")
-            .header("User-Agent", "LEVYRA/${BuildConfig.VERSION_NAME}")
+            .header("User-Agent", "MUSIC DRIVE/${BuildConfig.VERSION_NAME}")
             .build()
         client.newCall(request).execute().use { response ->
             if (response.isRedirect) throw IOException("Update metadata redirect rejected")
@@ -118,7 +118,7 @@ class AppUpdateRepository(context: Context) {
             assetDownloadUrl.ifBlank { releaseUrl }
         }
         val assetName = selected?.name.orEmpty()
-        val releaseTitle = root.optString("name").ifBlank { "LEVYRA $latestVersion" }
+        val releaseTitle = root.optString("name").ifBlank { "MUSIC DRIVE $latestVersion" }
         val notes = root.optString("body").trim()
         val current = BuildConfig.VERSION_NAME
         val info = AppUpdateInfo(
@@ -195,7 +195,7 @@ internal const val UPDATE_METADATA_CONNECT_TIMEOUT_SECONDS = 5L
 internal const val UPDATE_METADATA_READ_TIMEOUT_SECONDS = 10L
 internal const val UPDATE_METADATA_CALL_TIMEOUT_SECONDS = 12L
 private const val UPDATE_METADATA_HOST = "api.github.com"
-private const val UPDATE_METADATA_PATH = "/repos/LUC4N3X/Levyra-deepsound/releases/latest"
+private const val UPDATE_METADATA_PATH = "/repos/whtsel/music-pro/releases/latest"
 
 internal fun validateLevyraReleaseMetadataUrl(value: String): HttpUrl? {
     val url = value.trim().toHttpUrlOrNull() ?: return null

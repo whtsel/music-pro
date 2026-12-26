@@ -642,7 +642,7 @@ private fun LevyraNowPlayingContent(
             } else {
                 PlayerSourceEyebrow(
                     label = strings.playingFrom,
-                    source = track?.source ?: "LEVYRA",
+                    source = track?.source ?: "MUSIC DRIVE",
                     surfaces = surfaces
                 )
             }

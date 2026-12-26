@@ -87,7 +87,7 @@ internal fun RewindPresentation(state: RewindState, onClose: () -> Unit, onYear:
     Surface(color = style.background, contentColor = style.text, modifier = Modifier.fillMaxSize().levyraTvOverlay().testTag("rewind-screen")) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("LEVYRA / REWIND", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                Text("MUSIC DRIVE / REWIND", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Black, modifier = Modifier.weight(1f).padding(start = 12.dp))
                 Box {
                     TextButton(onClick = { yearsVisible = true }, enabled = state.years.isNotEmpty()) {
                         Text(state.year.toString(), color = style.text)

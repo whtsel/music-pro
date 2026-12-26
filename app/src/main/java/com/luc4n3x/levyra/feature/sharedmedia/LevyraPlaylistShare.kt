@@ -33,7 +33,7 @@ sealed interface LevyraPlaylistDecodeResult {
     data class Failure(val error: LevyraPlaylistDecodeError) : LevyraPlaylistDecodeResult
 }
 
-const val LEVYRA_SHARE_SCHEME = "levyra"
+const val LEVYRA_SHARE_SCHEME = "musicdrive"
 const val LEVYRA_SHARE_PLAYLIST_HOST = "playlist"
 
 object LevyraPlaylistShareCodec {

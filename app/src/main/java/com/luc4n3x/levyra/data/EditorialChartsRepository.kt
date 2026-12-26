@@ -264,7 +264,7 @@ internal class EditorialChartsRepository private constructor(context: Context) {
             val request = Request.Builder()
                 .url(CATALOG_URL)
                 .header("Accept", "application/json")
-                .header("User-Agent", "Levyra/${BuildConfig.VERSION_NAME} Android")
+                .header("User-Agent", "Music drive/${BuildConfig.VERSION_NAME} Android")
                 .cacheControl(CacheControl.Builder().maxAge(0, TimeUnit.SECONDS).build())
                 .build()
             val call = httpClient.newCall(request)

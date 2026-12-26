@@ -28,14 +28,14 @@
     <string name="car_root_subtitle">Android Auto માટે ઑપ્ટિમાઇઝ કરેલ સંગીત</string>
     <string name="car_home_subtitle">ઝડપી મિક્સ, ઑફલાઇન અને ચાર્ટ</string>
     <string name="car_queue_title">કતાર</string>
-    <string name="car_queue_subtitle">Levyra સાથે સતત કતાર શેર કરી</string>
+    <string name="car_queue_subtitle">Music drive સાથે સતત કતાર શેર કરી</string>
     <string name="car_recommended_title">ભલામણ કરેલ</string>
     <string name="car_recommended_subtitle">સંગીત પ્રોફાઇલ, મનપસંદ અને તાજેતરના સાંભળો</string>
     <string name="car_albums_title">આલ્બમ્સ</string>
     <string name="car_albums_subtitle">સ્થાનિક આલ્બમ્સ અને સૂચવેલ</string>
     <string name="car_artists_title">કલાકારો</string>
     <string name="car_artists_subtitle">સૌથી વધુ સાંભળેલા અને અનુસરતા કલાકારો</string>
-    <string name="car_flow_subtitle">વ્યક્તિગત Levyra રેડિયો</string>
+    <string name="car_flow_subtitle">વ્યક્તિગત Music drive રેડિયો</string>
     <string name="car_favorites_subtitle">સાચવેલા ટ્રેક</string>
     <string name="car_downloads_subtitle">સંગીત ઑફલાઇન ઉપલબ્ધ છે</string>
     <string name="car_playlists_subtitle">એપ્લિકેશનમાં બનાવેલ સંગ્રહ</string>
